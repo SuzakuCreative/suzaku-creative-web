@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" role="img" aria-labelledby="title">
+  <title id="title">PROJECT BANNER</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9f281f"/><stop offset="1" stop-color="#171214"/></linearGradient></defs>
+  <rect width="1920" height="800" fill="#171214"/>
+  <circle cx="422" cy="240" r="256" fill="url(#g)" opacity=".85"/>
+  <path d="M80 660 1840 140v120L80 760Z" fill="#e24b35" opacity=".45"/>
+  <rect x="60" y="60" width="1800" height="680" fill="none" stroke="#fff" stroke-opacity=".18"/>
+  <text x="90" y="130" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="28" letter-spacing="6">SUZAKU CREATIVE / PROJECT 01</text>
+  <text x="90" y="665" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="700">PROJECT BANNER</text>
+  <text x="90" y="715" fill="#fff" fill-opacity=".7" font-family="Arial,Helvetica,sans-serif" font-size="24" letter-spacing="4">REPLACE WITH /WORK/PROJECT-01/PROJECT-BANNER.SVG</text>
+</svg>
