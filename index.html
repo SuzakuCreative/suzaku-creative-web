@@ -225,7 +225,7 @@
       ];
       const resolved=new Map(),pending=new Map();
       function parseAsset(raw){
-        if(!raw||raw.startsWith('data:')||raw.startsWith('blob:'))return null;
+        if(!raw||typeof raw!=='string'||raw.startsWith('data:')||raw.startsWith('blob:'))return null;
         let url;
         try{url=new URL(raw,location.href)}catch{return null}
         if(url.origin!==location.origin)return null;
@@ -387,7 +387,7 @@
       toggle.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
       addEventListener('resize',()=>{if(innerWidth>700&&document.body.classList.contains('menu-open'))setMenu(false)});
       function routeFromLocation(){const path=location.pathname.replace(/\/+$/,'')||'/';return pathToPage[path]||'home'}
-      const resolveAsset=window.__resolveAsset||(src=>src);
+      function resolveAsset(src){return window.__resolveAsset?window.__resolveAsset(src):src}
       function escapeHTML(value){return String(value).replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]))}
       function renderFeaturedWorks(){const featured=featuredProjectSlugs.map(slug=>projects.find(project=>project.slug===slug)).filter(Boolean);document.getElementById('featuredWorksGrid').innerHTML=featured.map(project=>`<a class="work-card" href="/work/${project.slug}" data-project="${project.slug}" aria-label="Open ${escapeHTML(project.title)}"><div class="work-image"><img src="${resolveAsset(project.preview)}" alt="" loading="lazy" decoding="async"></div><div class="work-meta"><span class="work-title">${escapeHTML(project.title)}</span><span class="work-type">${escapeHTML(project.type)}</span></div></a>`).join('')}
       function hideWorkHover(){const panel=document.getElementById('workHoverContent');if(!panel)return;panel.classList.remove('is-visible');panel.parentElement.setAttribute('aria-hidden','true');pageContent.querySelectorAll('.work-index-card').forEach(item=>item.classList.remove('is-previewed'))}
