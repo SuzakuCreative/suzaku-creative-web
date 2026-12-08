@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22191b"/>
+      <stop offset="100%" stop-color="#110e0f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#e24b35" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e24b35" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <circle cx="400" cy="460" r="190" stroke="#e24b35" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="400" cy="460" r="120" stroke="#f1ede7" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="400" y="468" text-anchor="middle" fill="#f1ede7" fill-opacity="0.72" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="8">CONTACT</text>
+  <text x="400" y="920" text-anchor="middle" fill="#b5aaa7" fill-opacity="0.55" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="4">SUZAKU CREATIVE</text>
+</svg>
