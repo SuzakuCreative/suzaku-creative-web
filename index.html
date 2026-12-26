@@ -14,12 +14,12 @@
     button,a{font:inherit} button{cursor:pointer} a{color:inherit;text-decoration:none}
     button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
     ::selection{background:var(--red);color:#fff}
-    .site-header{--header-alpha:0;position:fixed;top:0;left:0;right:0;width:100%;z-index:40;display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;padding:clamp(1.3rem,2.8vw,2.75rem) var(--page-gutter);background:linear-gradient(180deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,0) 100%);pointer-events:none;view-transition-name:site-header}
+    .site-header{--header-alpha:0;position:fixed;top:0;left:0;right:0;width:100%;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding:clamp(1.17rem,2.52vw,2.475rem) var(--page-gutter);background:rgb(0 0 0 / var(--header-alpha));transition:background-color .18s ease-out;pointer-events:none;view-transition-name:site-header}
     .brand,.desktop-nav,.menu-toggle{pointer-events:auto;color:var(--ink)}
-    .brand{display:block;flex:0 0 auto;width:clamp(8.5rem,11vw,11.5rem);max-width:42vw;line-height:0}
+    .brand{display:block;flex:0 0 auto;width:clamp(7.225rem,9.35vw,9.775rem);max-width:42vw;line-height:0}
     .brand img{display:block;width:100%;height:auto;object-fit:contain}
-    .desktop-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.8rem,1.8vw,2rem);min-width:0;padding:.5rem 0;white-space:nowrap}
-    .desktop-nav a{position:relative;padding-bottom:.4rem;color:var(--muted);font-size:clamp(.62rem,.72vw,.75rem);font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:color var(--motion-hover-duration) var(--motion-hover-ease)}
+    .desktop-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.8rem,1.8vw,2rem);min-width:0;padding:0;white-space:nowrap}
+    .desktop-nav a{position:relative;padding:.35rem 0;color:var(--muted);font-size:clamp(.62rem,.72vw,.75rem);font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:color var(--motion-hover-duration) var(--motion-hover-ease)}
     .desktop-nav a::after{content:"";position:absolute;right:0;bottom:0;left:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-hover-duration) var(--motion-hover-ease)}
     .desktop-nav a:hover,.desktop-nav a:focus-visible,.desktop-nav a[aria-current="page"]{color:var(--ink)}
     .desktop-nav a:hover::after,.desktop-nav a:focus-visible::after,.desktop-nav a[aria-current="page"]::after{transform:scaleX(1)}
@@ -46,9 +46,9 @@
     .hero-mark{position:absolute;right:calc(var(--page-gutter) / 2);transform:translateX(50%);bottom:clamp(1.5rem,3.5vw,3rem);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;color:var(--muted)}
     .scroll-cue{position:absolute;left:var(--page-gutter);bottom:clamp(1.5rem,3.5vw,3rem);display:flex;align-items:center;gap:1.15rem;color:var(--muted);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;transition:opacity .3s}
     .scroll-cue::before{content:"";width:1px;height:3rem;background:linear-gradient(var(--ink),transparent)}
-    .second-copy{position:absolute;top:clamp(4.75rem,12vh,8.5rem);left:var(--page-gutter);right:var(--page-gutter);transform:translate3d(0,var(--reveal-distance,4rem),0);will-change:transform}
+    .second-copy{position:absolute;top:55%;left:var(--page-gutter);right:var(--page-gutter);transform:translate3d(0,-50%,0)}
     .second-copy .eyebrow{display:block;margin-bottom:clamp(.8rem,1.4vh,1.25rem);color:var(--red);font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:var(--reveal,0)}
-    .creativity-media{position:relative;width:100%;height:clamp(18rem,60svh,42rem);padding-inline:var(--media-padding,30vw);clip-path:inset(var(--media-clip,50%) 0);transform:translate3d(0,var(--media-shift,8vh),0);will-change:padding,clip-path,transform}
+    .creativity-media{position:relative;width:100%;height:clamp(18rem,60svh,42rem);padding-inline:var(--media-padding,30vw);clip-path:inset(var(--media-clip,50%) 0);will-change:padding,clip-path}
     .creativity-media-frame{position:relative;width:100%;height:100%;overflow:hidden;background:#1c1718}
     .creativity-media-frame::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.1);pointer-events:none}
     .creativity-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%}
@@ -60,6 +60,18 @@
     html.home-intro .hero-copy h1{animation:homeTitleIn .6s cubic-bezier(0,0,.2,1) .5s both}
     html.home-intro .hero-topline,html.home-intro .hero-copy p{animation:homeBannerUp .6s cubic-bezier(0,0,.2,1) 1s both}
     html.home-intro .hero-mark,html.home-intro .progress,html.home-intro .scroll-cue,html.home-intro .works-section,html.home-intro .mobius-section,html.home-intro .site-footer{animation:homeFadeIn .35s cubic-bezier(0,0,.2,1) 1.3s both}
+    html.intro-active,html.intro-active body{overflow:hidden}
+    html.intro-hold-home .hero-copy h1,html.intro-hold-home .hero-topline,html.intro-hold-home .hero-copy p,html.intro-hold-home .hero-mark,html.intro-hold-home .progress,html.intro-hold-home .scroll-cue,html.intro-hold-home .works-section,html.intro-hold-home .mobius-section,html.intro-hold-home .site-footer{opacity:0!important}
+    .intro-splash{--intro-unit:max(48px,10vmin);position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:#000;overflow:hidden;pointer-events:auto}
+    html.intro-active .intro-splash{display:grid}
+    .intro-emblem{position:relative;display:grid;place-items:center;width:calc(var(--intro-unit) * 3.2);height:calc(var(--intro-unit) * 3.2)}
+    .intro-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .intro-line{opacity:0}
+    .intro-node{opacity:0;transform:translateY(-36px)}
+    .intro-core{position:relative;z-index:2;width:var(--intro-unit);height:var(--intro-unit);background:#fff;border-radius:0;opacity:0;will-change:transform,border-radius,opacity}
+    .intro-welcome{position:relative;display:none;align-items:center;justify-content:center;font-size:1em;line-height:1}
+    .intro-welcome-text{display:block;color:#f1ede7;font-size:1em;font-weight:700;line-height:1;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+    .intro-welcome-bar{position:absolute;inset:0 -2px;z-index:2;background:#fff;transform-origin:right center;will-change:transform}
     .progress{position:absolute;right:calc(var(--page-gutter) / 2);top:50%;transform:translateY(-50%);width:1px;height:9rem;background:rgba(255,255,255,.25)}
     .progress::before{content:"";position:absolute;top:0;left:0;width:1px;height:var(--progress-height,0%);background:var(--red)}
     .progress span{position:absolute;right:.8rem;top:-.25rem;color:var(--muted);font-size:.64rem;letter-spacing:.12em}
@@ -232,10 +244,10 @@
     body.view-active{overflow:hidden}
     @media(min-width:701px){.menu-panel{display:none}}
     @media(max-width:700px){
-      .site-header{padding-top:1.25rem}.desktop-nav{display:none}.menu-toggle{display:flex;gap:.7rem}.hero-topline{top:19%;font-size:.56rem}.hero-topline span:last-child{display:none}
+      .site-header{padding-block:1.125rem}.desktop-nav{display:none}.menu-toggle{display:flex;gap:.7rem}.hero-topline{top:19%;font-size:.56rem}.hero-topline span:last-child{display:none}
       .hero-copy{top:47%}.hero-copy h1{font-size:clamp(4rem,17vw,7.5rem);line-height:.84}.hero-copy h1 span:last-child{margin-left:0}
       .hero-copy p{margin:2rem 0 0;max-width:18rem;font-size:.94rem}.hero-image{background-position:57% center}
-      .second-copy{top:5.75rem}.creativity-media{height:50svh;min-height:17rem}.creativity-services{font-size:.5em;line-height:1.5}
+      .creativity-media{height:50svh;min-height:17rem}.creativity-services{font-size:.5em;line-height:1.5}
       .progress{height:5rem;right:calc(var(--page-gutter) / 2)}.hero-mark{display:none}.menu-list a{grid-template-columns:2rem 1fr 1.5rem;gap:.5rem}.menu-label{font-size:clamp(2.35rem,9vw,4.5rem)}
       .page-title{font-size:clamp(4rem,16vw,7rem)}.page-title.long{font-size:clamp(3rem,11vw,5rem)}.page-title.project-title{font-size:clamp(3.2rem,12.8vw,5.6rem);white-space:normal;line-height:1}
       .section-head{align-items:start;flex-direction:column}.works-grid{grid-template-columns:1fr;gap:2.5rem}.mobius-banner{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-content:end;min-height:clamp(24rem,68svh,36rem);background-position:60% center}.mobius-banner::before{background:linear-gradient(0deg,rgba(7,6,7,.95) 0%,rgba(38,7,8,.68) 48%,rgba(7,6,7,.2) 100%)}.mobius-title{max-width:11ch;font-size:clamp(2.5rem,12vw,4.6rem)}.mobius-enter{justify-self:start;margin-top:1.25rem}
@@ -243,13 +255,15 @@
       .site-footer{grid-template-columns:1fr;padding-top:4rem}.footer-block{padding:0 0 2.75rem}.footer-block+ .footer-block{border-left:0;border-top:1px solid var(--line);padding:2.75rem 0}
     }
     @media(min-width:701px) and (max-width:1000px){.works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobius-banner{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-height:clamp(24rem,52vw,31rem);background-position:58% center}.mobius-title{max-width:14ch}.mobius-enter{justify-self:start;margin-top:1.25rem}.work-index,.project-placeholder,.project-graphic-overview,.contact-card{grid-template-columns:1fr}.work-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-hover-aside{display:none}.project-placeholder-aside{position:static}.work-index-mobile-description{display:block;margin:1rem 0 0;color:var(--muted);font-size:.78rem;line-height:1.55;text-transform:none;letter-spacing:0}.work-index-mobile-status{display:block;margin-top:1rem;color:#756d6b;font-size:.58rem;letter-spacing:.16em}}
-    @media(max-height:650px){.second-copy{top:4.5rem}.creativity-media{height:42svh;min-height:0}.creativity-services{margin-top:.65rem;font-size:.5em;line-height:1.35}}
+    @media(max-height:650px){.creativity-media{height:42svh;min-height:0}.creativity-services{margin-top:.65rem;font-size:.5em;line-height:1.35}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}::view-transition-old(main-view),::view-transition-new(main-view){animation-duration:.01ms!important}.hero-copy,.second-copy{will-change:auto}html.js [data-reveal],html.js .creativity-services,html.js .mobius-kicker,html.js .mobius-title,html.js .mobius-enter,.page-title.is-entering,.page-intro.is-entering,.page-content.is-entering{opacity:1;transform:none;will-change:auto;transition-delay:0s}html.home-intro .hero-copy h1,html.home-intro .hero-topline,html.home-intro .hero-copy p,html.home-intro .hero-mark,html.home-intro .progress,html.home-intro .scroll-cue,html.home-intro .works-section,html.home-intro .mobius-section,html.home-intro .site-footer{animation:none!important}}
   </style>
   <script>
     (()=>{
+      const isReduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const p=location.pathname.replace(/\/+$/,'')||'/';
-      if(p==='/'||(p!=='/about'&&p!=='/work'&&p!=='/contact'&&p!=='/mobius-model-studio'&&!p.startsWith('/work/')))document.documentElement.classList.add('home-intro');
+      const isHome=p==='/'||(p!=='/about'&&p!=='/work'&&p!=='/contact'&&p!=='/mobius-model-studio'&&!p.startsWith('/work/'));
+      if(!isReduce){document.documentElement.classList.add('intro-active');if(isHome)document.documentElement.classList.add('intro-hold-home')}
       const TIERS=[
         ['webp','png','jpg','jpeg','gif','avif','svg'],
         ['WEBP','PNG','JPG','JPEG','GIF','AVIF','SVG'],
@@ -335,6 +349,24 @@
   </script>
 </head>
 <body>
+  <div class="intro-splash" id="introSplash" aria-hidden="true">
+    <div class="intro-emblem" id="introEmblem">
+      <svg class="intro-svg" viewBox="-160 -160 320 320" fill="none">
+        <path class="intro-line" id="introLine" d="M -109.3 25 L -87.6 -69.8 L 0 -112.2 L 87.6 -69.8 L 109.3 25 L 48.7 101.2 L 0 0" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"></path>
+        <g class="intro-node" data-node="0"><circle cx="-109.3" cy="25" r="18.4" fill="#fff"></circle></g>
+        <g class="intro-node" data-node="1"><circle cx="-87.6" cy="-69.8" r="18.4" fill="#fff"></circle></g>
+        <g class="intro-node" data-node="2"><circle cx="0" cy="-112.2" r="18.4" fill="#fff"></circle></g>
+        <g class="intro-node" data-node="3"><circle cx="87.6" cy="-69.8" r="18.4" fill="#fff"></circle></g>
+        <g class="intro-node" data-node="4"><circle cx="109.3" cy="25" r="18.4" fill="#fff"></circle></g>
+        <g class="intro-node" data-node="5"><circle cx="48.7" cy="101.2" r="18.4" fill="#fff"></circle></g>
+      </svg>
+      <div class="intro-core" id="introCore"></div>
+    </div>
+    <div class="intro-welcome" id="introWelcome">
+      <span class="intro-welcome-text">WELCOME TO SUZAKU</span>
+      <span class="intro-welcome-bar" id="introWelcomeBar"></span>
+    </div>
+  </div>
   <header class="site-header" id="siteHeader">
     <a class="brand" href="/" id="brand" aria-label="Suzaku Creative, home"><img src="/suzakuassets/logo_white.webp" alt="" width="1100" height="350"></a>
     <nav class="desktop-nav" aria-label="Primary navigation"><a href="/about" data-page="about">About</a><a href="/work" data-page="work">Work</a><a href="/contact" data-page="contact">Contact</a><a href="/mobius-model-studio" data-page="mobius-model-studio">Mobius Model Studio</a></nav>
@@ -414,7 +446,7 @@
       const revealTargets=[...document.querySelectorAll('[data-reveal]')];let revealObserver;
       function revealOnce(element){element.classList.add('is-revealed');revealObserver?.unobserve(element)}
       if(reduce.matches||!('IntersectionObserver' in window)){revealTargets.forEach(revealOnce)}else{revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)revealOnce(entry.target)}),{rootMargin:'0px 0px -10% 0px',threshold:.08});revealTargets.forEach(element=>revealObserver.observe(element))}
-      function paintHeader(){const scrollPosition=currentPage==='home'?scrollY:view.scrollTop;const alpha=Math.min(.15,Math.max(0,scrollPosition/Math.max(1,innerHeight*.45))*.15);header.style.setProperty('--header-alpha',alpha.toFixed(3))}
+      function paintHeader(){const alpha=currentPage==='home'?Math.min(.9,Math.max(0,(scrollY-600)/300)*.9):.9;header.style.setProperty('--header-alpha',alpha.toFixed(3))}
       function updateScroll(){paintHeader();if(document.body.classList.contains('view-active'))return;if(scrollY>10)document.documentElement.classList.remove('home-intro');let max=Math.max(1,heroScroll.offsetHeight-stage.offsetHeight);target=Math.min(1,Math.max(0,scrollY/max));if(!ticking){ticking=true;requestAnimationFrame(renderScroll)}}
       function paintScroll(){const reveal=Math.min(1,Math.max(0,(current-.43)/.57)),mediaProgress=reduce.matches?(reveal>0?1:0):reveal,mediaInset=innerWidth<=700?18:30;stage.style.setProperty('--scroll-distance',(current*105).toFixed(3)+'vh');stage.style.setProperty('--image-x',(-current*2).toFixed(3)+'vw');stage.style.setProperty('--image-y',(-current*2).toFixed(3)+'vh');stage.style.setProperty('--topline-opacity',Math.max(0,1-current*3.2).toFixed(4));stage.style.setProperty('--reveal',reveal.toFixed(4));stage.style.setProperty('--reveal-distance',((1-reveal)*16).toFixed(3)+'vh');stage.style.setProperty('--media-padding',((1-mediaProgress)*mediaInset).toFixed(3)+'vw');stage.style.setProperty('--media-clip',((1-mediaProgress)*50).toFixed(3)+'%');stage.style.setProperty('--media-shift',((1-mediaProgress)*8).toFixed(3)+'vh');stage.style.setProperty('--progress-height',(current*100).toFixed(2)+'%');document.getElementById('scrollCue').style.opacity=String(Math.max(0,1-current*5));if(creativityServices)creativityServices.classList.toggle('is-revealed',reduce.matches?reveal>0:reveal>.15)}
       function renderScroll(){current+=(target-current)*(reduce.matches?1:.18);if(Math.abs(target-current)<.0005)current=target;paintScroll();if(current!==target)requestAnimationFrame(renderScroll);else ticking=false}
@@ -424,7 +456,7 @@
       function getMaxScroll(el){return el===window?Math.max(0,document.documentElement.scrollHeight-innerHeight):Math.max(0,el.scrollHeight-el.clientHeight)}
       function setScrollTop(el,val){if(el===window)scrollTo(0,val);else el.scrollTop=val}
       function stepSmoothScroll(now){if(!smoothActive||!smoothScroller)return;const dt=Math.min(.05,Math.max(.001,(now-smoothLastTime)/1000));smoothLastTime=now;const factor=1-Math.exp(-dt*6.5);smoothCurrent+=(smoothTarget-smoothCurrent)*factor;if(Math.abs(smoothTarget-smoothCurrent)<.4){smoothCurrent=smoothTarget;setScrollTop(smoothScroller,smoothCurrent);stopSmoothScroll();return}setScrollTop(smoothScroller,smoothCurrent);requestAnimationFrame(stepSmoothScroll)}
-      addEventListener('wheel',e=>{if(reduce.matches||e.ctrlKey||document.body.classList.contains('menu-open'))return;const scroller=document.body.classList.contains('view-active')?view:window;const max=getMaxScroll(scroller);if(max<=0)return;e.preventDefault();let dy=e.deltaY;if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=innerHeight;if(!smoothActive||smoothScroller!==scroller){smoothScroller=scroller;smoothCurrent=getScrollTop(scroller);smoothTarget=smoothCurrent}smoothTarget=Math.min(max,Math.max(0,smoothTarget+dy));if(!smoothActive){smoothActive=true;smoothLastTime=performance.now();requestAnimationFrame(stepSmoothScroll)}},{passive:false});
+      addEventListener('wheel',e=>{if(reduce.matches||e.ctrlKey||document.body.classList.contains('menu-open')||document.documentElement.classList.contains('intro-active'))return;const scroller=document.body.classList.contains('view-active')?view:window;const max=getMaxScroll(scroller);if(max<=0)return;e.preventDefault();let dy=e.deltaY;if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=innerHeight;if(!smoothActive||smoothScroller!==scroller){smoothScroller=scroller;smoothCurrent=getScrollTop(scroller);smoothTarget=smoothCurrent}smoothTarget=Math.min(max,Math.max(0,smoothTarget+dy));if(!smoothActive){smoothActive=true;smoothLastTime=performance.now();requestAnimationFrame(stepSmoothScroll)}},{passive:false});
       addEventListener('pointerdown',stopSmoothScroll,{passive:true});addEventListener('touchstart',stopSmoothScroll,{passive:true});
       addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))stopSmoothScroll()});
       addEventListener('scroll',updateScroll,{passive:true});view.addEventListener('scroll',paintHeader,{passive:true});addEventListener('resize',()=>{stopSmoothScroll();updateScroll()});updateScroll();
@@ -446,16 +478,77 @@
       function renderProject(project){if(project.template==='graphic-design'){renderGraphicProject(project);return}pageContent.innerHTML=`<article class="project-placeholder"><div class="project-placeholder-stage" aria-label="${escapeHTML(project.title)} project placeholder"><span>Case Study</span></div>${projectFactsMarkup(project,`This page is ready for the project story, images, credits, and outcomes. Store its future files in <strong>/dist/work/${project.slug}/</strong>`)}</article>`;pageContent.hidden=false}
       function scrollProjectToTop(){stopSmoothScroll();const start=view.scrollTop;if(reduce.matches||start<=0){view.scrollTop=0;pageTitle.setAttribute('tabindex','-1');pageTitle.focus({preventScroll:true});return}const started=performance.now(),duration=780;const step=now=>{const progress=Math.min(1,(now-started)/duration),eased=1-Math.pow(1-progress,3);view.scrollTop=Math.round(start*(1-eased));if(progress<1)requestAnimationFrame(step);else{pageTitle.setAttribute('tabindex','-1');pageTitle.focus({preventScroll:true})}};requestAnimationFrame(step)}
       function updateMenuState(key){const menuKey=pages[key]?.project?'work':key;document.querySelectorAll('.desktop-nav [data-page],.menu-list [data-page],.footer-menu [data-page]').forEach(link=>{if(link.dataset.page===menuKey)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')})}
-      function showPage(key){stopSmoothScroll();const info=pages[key],active=Boolean(info);projectTemplateCleanup();projectTemplateCleanup=()=>{};currentPage=active?key:'home';homeView.hidden=active;view.classList.toggle('active',active);view.setAttribute('aria-hidden',String(!active));document.body.classList.toggle('view-active',active);if(active){if(siteFooter.parentElement!==view)view.append(siteFooter)}else if(siteFooter.parentElement!==homeView)homeView.append(siteFooter);updateMenuState(currentPage);pageContent.hidden=true;pageContent.replaceChildren();pageTitle.classList.remove('is-entering','is-entered');pageIntro.classList.remove('is-entering','is-entered');pageContent.classList.remove('is-entering','is-entered');if(active){pageKicker.textContent=info.kicker;pageTitle.textContent=info.title;pageIntro.textContent=info.intro;pageTitle.classList.toggle('long',key==='mobius-model-studio');pageTitle.classList.toggle('project-title',Boolean(info.project));pageIntro.classList.toggle('project-intro',Boolean(info.project));fitProjectTitle();if(key==='work')renderWorkIndex();else if(key==='contact')renderContact();else if(info.project)renderProject(info.project);if(!reduce.matches){pageTitle.classList.add('is-entering');pageIntro.classList.add('is-entering');if(info.project)pageContent.classList.add('is-entering');void pageTitle.offsetWidth;pageTitle.classList.remove('is-entering');pageTitle.classList.add('is-entered');pageIntro.classList.remove('is-entering');pageIntro.classList.add('is-entered');if(info.project){pageContent.classList.remove('is-entering');pageContent.classList.add('is-entered')}}document.title=info.title+' — Suzaku Creative';metaDescription.content=info.description;view.scrollTop=0}else{pageTitle.classList.remove('long','project-title');pageTitle.style.fontSize='';pageTitle.style.lineHeight='';pageIntro.classList.remove('project-intro');document.title='Suzaku Creative';metaDescription.content='Suzaku Creative — an evolving portfolio of visual ideas, form, and motion.';scrollTo(0,0);current=target=0;paintScroll()}paintHeader()}
+      function showPage(key,{deferEnter=false}={}){stopSmoothScroll();const info=pages[key],active=Boolean(info);projectTemplateCleanup();projectTemplateCleanup=()=>{};currentPage=active?key:'home';homeView.hidden=active;view.classList.toggle('active',active);view.setAttribute('aria-hidden',String(!active));document.body.classList.toggle('view-active',active);if(active){if(siteFooter.parentElement!==view)view.append(siteFooter)}else if(siteFooter.parentElement!==homeView)homeView.append(siteFooter);updateMenuState(currentPage);pageContent.hidden=true;pageContent.replaceChildren();pageTitle.classList.remove('is-entering','is-entered');pageIntro.classList.remove('is-entering','is-entered');pageContent.classList.remove('is-entering','is-entered');if(active){pageKicker.textContent=info.kicker;pageTitle.textContent=info.title;pageIntro.textContent=info.intro;pageTitle.classList.toggle('long',key==='mobius-model-studio');pageTitle.classList.toggle('project-title',Boolean(info.project));pageIntro.classList.toggle('project-intro',Boolean(info.project));fitProjectTitle();if(key==='work')renderWorkIndex();else if(key==='contact')renderContact();else if(info.project)renderProject(info.project);if(!reduce.matches){pageTitle.classList.add('is-entering');pageIntro.classList.add('is-entering');if(info.project)pageContent.classList.add('is-entering');if(!deferEnter){void pageTitle.offsetWidth;pageTitle.classList.remove('is-entering');pageTitle.classList.add('is-entered');pageIntro.classList.remove('is-entering');pageIntro.classList.add('is-entered');if(info.project){pageContent.classList.remove('is-entering');pageContent.classList.add('is-entered')}}}document.title=info.title+' — Suzaku Creative';metaDescription.content=info.description;view.scrollTop=0}else{pageTitle.classList.remove('long','project-title');pageTitle.style.fontSize='';pageTitle.style.lineHeight='';pageIntro.classList.remove('project-intro');document.title='Suzaku Creative';metaDescription.content='Suzaku Creative — an evolving portfolio of visual ideas, form, and motion.';scrollTo(0,0);current=target=0;paintScroll()}paintHeader()}
       async function navigate(key,{push=true,focus=true}={}){document.documentElement.classList.remove('home-intro');const next=pages[key]?key:'home';if(transitioning){pendingNavigation={key:next,options:{push,focus}};return}if(next===currentPage){setMenu(false);return}transitioning=true;let swapped=false;const fromMenu=document.body.classList.contains('menu-open');const applyRoute=()=>{if(swapped)return;swapped=true;showPage(next);if(fromMenu){menu.style.transition='none';setMenu(false);void menu.offsetWidth;menu.style.transition=''}else setMenu(false);if(push)history.pushState({page:next},'',next==='home'?'/':pages[next].path)};if(!reduce.matches){const outgoing=fromMenu?menu:(currentPage==='home'?homeView:view);const fadeOut=outgoing.animate([{opacity:1},{opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'both'});await fadeOut.finished.catch(()=>{});applyRoute();fadeOut.cancel();const incoming=next==='home'?homeView:view;const fadeIn=incoming.animate([{opacity:0},{opacity:1}],{duration:200,easing:'cubic-bezier(0,0,.2,1)',fill:'both'});await fadeIn.finished.catch(()=>{});fadeIn.cancel()}else{applyRoute()}if(focus){if(next!=='home'){pageTitle.setAttribute('tabindex','-1');pageTitle.focus({preventScroll:true})}else{(innerWidth<=700?toggle:brand).focus({preventScroll:true})}}transitioning=false;updateScroll();const pending=pendingNavigation;pendingNavigation=null;if(pending&&pending.key!==currentPage)navigate(pending.key,pending.options)}
       document.addEventListener('click',event=>{const backToTop=event.target.closest('[data-back-to-top]');if(backToTop){backToTop.blur();scrollProjectToTop();return}const link=event.target.closest('a[data-page],a[data-project]');if(!link)return;event.preventDefault();navigate(link.dataset.project||link.dataset.page)});
       document.getElementById('brand').addEventListener('click',e=>{e.preventDefault();if(document.body.classList.contains('menu-open'))setMenu(false);navigate('home')});
       addEventListener('popstate',()=>navigate(routeFromLocation(),{push:false,focus:false}));
       addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setMenu(false);if(e.key==='Tab'&&document.body.classList.contains('menu-open')){const first=toggle,last=menu.querySelector('a:last-of-type')||menu.querySelector('a');const links=menu.querySelectorAll('a');const final=links[links.length-1]||last;if(e.shiftKey&&document.activeElement===first){e.preventDefault();final.focus()}else if(!e.shiftKey&&document.activeElement===final){e.preventDefault();first.focus()}}});
       const legacyHash=location.hash.slice(1);if(pages[legacyHash])history.replaceState({page:legacyHash},'',pages[legacyHash].path);
-      showPage(routeFromLocation());
-      if(currentPage==='home'&&!reduce.matches)setTimeout(()=>document.documentElement.classList.remove('home-intro'),1750);
-      else document.documentElement.classList.remove('home-intro');
+      const initialRoute=routeFromLocation();
+      const hasSplash=document.documentElement.classList.contains('intro-active')&&!reduce.matches;
+      showPage(initialRoute,{deferEnter:hasSplash});
+      function startPageEntry(){
+        if(currentPage==='home'&&!reduce.matches){
+          document.documentElement.classList.add('home-intro');
+          setTimeout(()=>document.documentElement.classList.remove('home-intro'),1750);
+        }else if(pages[currentPage]&&!reduce.matches){
+          void pageTitle.offsetWidth;
+          pageTitle.classList.remove('is-entering');pageTitle.classList.add('is-entered');
+          pageIntro.classList.remove('is-entering');pageIntro.classList.add('is-entered');
+          if(pages[currentPage].project){pageContent.classList.remove('is-entering');pageContent.classList.add('is-entered')}
+        }
+      }
+      async function runIntroSplash(){
+        const splash=document.getElementById('introSplash'),emblem=document.getElementById('introEmblem'),core=document.getElementById('introCore'),line=document.getElementById('introLine'),welcome=document.getElementById('introWelcome'),welcomeBar=document.getElementById('introWelcomeBar');
+        if(!splash||!hasSplash){splash?.remove();document.documentElement.classList.remove('intro-active','intro-hold-home');return}
+        const wait=ms=>new Promise(r=>setTimeout(r,ms));
+        const anim=(el,kf,opt)=>el.animate(kf,opt).finished.catch(()=>{});
+        try{
+          const a1=core.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out',fill:'forwards'});
+          await a1.finished.catch(()=>{});
+          const a2=core.animate([{transform:'rotate(0deg)'},{transform:'rotate(-30deg)'}],{duration:260,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'});
+          await a2.finished.catch(()=>{});
+          const a3=core.animate([{transform:'rotate(-30deg)',borderRadius:'0%'},{transform:'rotate(1050deg)',borderRadius:'50%'}],{duration:1200,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
+          await a3.finished.catch(()=>{});
+          core.style.opacity='1';core.style.borderRadius='50%';core.style.transform='scale(1)';
+          a1.cancel();a2.cancel();a3.cancel();
+          const nodes=[...splash.querySelectorAll('.intro-node')];
+          const order=[0,1,2,3,4,5];
+          for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+          const groups=[[order[0],order[1]],[order[2],order[3]],[order[4],order[5]]];
+          const delays=[Math.round(Math.random()*220),420+Math.round(Math.random()*400),1000+Math.round(Math.random()*450)];
+          await Promise.all(groups.map(async(pair,gi)=>{
+            await wait(delays[gi]);
+            await Promise.all(pair.map(async idx=>{
+              const node=nodes[idx];
+              await anim(node,[{opacity:0,transform:'translateY(-36px)'},{opacity:1,transform:'translateY(0px)'}],{duration:320,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
+              await anim(node,[{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1}],{duration:300,easing:'linear',fill:'forwards'});
+            }));
+          }));
+          const lineLen=line.getTotalLength();
+          line.style.strokeDasharray=String(lineLen);
+          line.style.strokeDashoffset=String(lineLen);
+          line.style.opacity='1';
+          await anim(line,[{strokeDashoffset:lineLen},{strokeDashoffset:0}],{duration:750,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
+          await wait(300);
+          const coreSize=Math.max(1,core.getBoundingClientRect().width);
+          const coverScale=Math.ceil((Math.hypot(innerWidth,innerHeight)/coreSize)*1.2);
+          await anim(core,[{transform:'scale(1)'},{transform:`scale(${coverScale})`}],{duration:550,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'});
+          emblem.style.display='none';
+          welcome.style.display='inline-flex';
+          await new Promise(r=>requestAnimationFrame(()=>r()));
+          await anim(welcomeBar,[{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:600,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
+          await wait(500);
+          await anim(splash,[{opacity:1},{opacity:0}],{duration:300,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
+        }finally{
+          splash.remove();
+          document.documentElement.classList.remove('intro-active','intro-hold-home');
+          startPageEntry();
+        }
+      }
+      if(hasSplash)runIntroSplash();
+      else{document.getElementById('introSplash')?.remove();document.documentElement.classList.remove('intro-active','intro-hold-home')}
     })();
   </script>
 </body></html>
