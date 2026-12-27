@@ -14,7 +14,7 @@
     button,a{font:inherit} button{cursor:pointer} a{color:inherit;text-decoration:none}
     button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
     ::selection{background:var(--red);color:#fff}
-    .site-header{--header-alpha:0;position:fixed;top:0;left:0;right:0;width:100%;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding:clamp(.88rem,1.89vw,1.86rem) var(--page-gutter);background:rgb(0 0 0 / var(--header-alpha));transition:background-color .18s ease-out;pointer-events:none;view-transition-name:site-header}
+    .site-header{--header-alpha:0;position:fixed;top:0;left:0;right:0;width:100%;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:2rem;padding:clamp(.44rem,.945vw,.93rem) var(--page-gutter);background:rgb(0 0 0 / var(--header-alpha));transition:background-color .18s ease-out;pointer-events:none;view-transition-name:site-header}
     .brand,.desktop-nav,.menu-toggle{pointer-events:auto;color:var(--ink)}
     .brand{display:block;flex:0 0 auto;width:clamp(7.225rem,9.35vw,9.775rem);max-width:42vw;line-height:0}
     .brand img{display:block;width:100%;height:auto;object-fit:contain}
@@ -121,8 +121,8 @@
     .footer-block+ .footer-block{border-left:1px solid var(--line);padding-left:clamp(1.5rem,4vw,4rem)}
     .footer-eyebrow{display:block;margin-bottom:1.4rem;color:#7e7472;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
     .footer-logo{display:block;width:clamp(8.5rem,11vw,11.5rem);max-width:100%;line-height:0}
-    .footer-logo img{display:block;width:100%;height:auto;object-fit:contain}
-    .footer-slogan{margin:1.2rem 0 0;color:var(--muted);font-size:.72rem;letter-spacing:.08em;line-height:1.5}
+    .footer-logo img,.footer-sub-logo img{display:block;width:100%;height:auto;object-fit:contain}
+    .footer-sub-logo{display:block;width:clamp(8.5rem,11vw,11.5rem);max-width:100%;margin:1.2rem 0 0;line-height:0}
     .footer-menu{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
     .footer-menu a{position:relative;display:inline-block;padding-bottom:.24rem;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;transition:color var(--motion-hover-duration) var(--motion-hover-ease)}
     .footer-menu a::after{content:"";position:absolute;right:0;bottom:0;left:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-hover-duration) var(--motion-hover-ease)}
@@ -246,7 +246,7 @@
     body.view-active{overflow:hidden}
     @media(min-width:701px){.menu-panel{display:none}}
     @media(max-width:700px){
-      .site-header{padding-block:.84rem}.desktop-nav{display:none}.menu-toggle{display:flex;gap:.7rem}.hero-topline{top:19%;font-size:.56rem}.hero-topline span:last-child{display:none}
+      .site-header{padding-block:.42rem}.desktop-nav{display:none}.menu-toggle{display:flex;gap:.7rem}.hero-topline{top:19%;font-size:.56rem}.hero-topline span:last-child{display:none}
       .hero-copy{top:47%}.hero-copy h1{font-size:clamp(4rem,17vw,7.5rem);line-height:.84}.hero-copy h1 span:last-child{margin-left:0}
       .hero-copy p{margin:2rem 0 0;max-width:18rem;font-size:.94rem}.hero-image{background-position:57% center}
       .creativity-media{height:50svh;min-height:17rem}.creativity-services{font-size:.5em;line-height:1.5}
@@ -401,7 +401,7 @@
     </section>
 
     <footer class="site-footer" id="siteFooter" aria-label="Site footer">
-      <div class="footer-block"><a class="footer-logo" href="/" data-page="home" aria-label="Suzaku Creative, home"><img src="/suzakuassets/logo_white.webp" alt="" width="1100" height="350"></a><p class="footer-slogan">Ever-burning creativity</p></div>
+      <div class="footer-block"><a class="footer-logo" href="/" data-page="home" aria-label="Suzaku Creative, home"><img src="/suzakuassets/logo_white.webp" alt="" width="1100" height="350"></a><div class="footer-sub-logo"><img src="/suzakuassets/footer_sub_logo.webp" alt="" loading="lazy" decoding="async"></div></div>
       <nav class="footer-block" aria-label="Footer navigation"><span class="footer-eyebrow">Navigate</span><ul class="footer-menu"><li><a href="/about" data-page="about">About</a></li><li><a href="/work" data-page="work">Work</a></li><li><a href="/contact" data-page="contact">Contact</a></li><li><a href="/mobius-model-studio" data-page="mobius-model-studio">Mobius Model Studio</a></li></ul></nav>
       <div class="footer-block"><span class="footer-eyebrow">Social</span><div class="footer-socials"><a class="footer-social" href="https://www.instagram.com/hanazawa_asuna/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r=".8" fill="currentColor" stroke="none"></circle></svg></a><a class="footer-social" href="https://www.behance.net/junlai1" target="_blank" rel="noopener noreferrer" aria-label="Behance"><span class="behance-icon" aria-hidden="true">Bē</span></a><a class="footer-social" href="/contact" data-page="contact" aria-label="Contact Suzaku Creative"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></a></div></div>
     </footer>
@@ -521,8 +521,14 @@
           const nodes=[...splash.querySelectorAll('.intro-node')];
           const order=[0,1,2,3,4,5];
           for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+          const raw=[0,0,0,0,0].map(()=>.2+Math.random());
+          const sum=raw.reduce((a,b)=>a+b,0);
+          const delays=[0];
+          let acc=0;
+          for(let i=0;i<4;i++){acc+=raw[i]/sum*850;delays.push(Math.round(acc))}
+          delays.push(850);
           await Promise.all(order.map(async(idx,seq)=>{
-            await wait(seq*170);
+            await wait(delays[seq]);
             const node=nodes[idx];
             await anim(node,[{opacity:0,transform:'translateY(-36px)'},{opacity:1,transform:'translateY(0px)'}],{duration:200,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
             await anim(node,[{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1}],{duration:150,easing:'linear',fill:'forwards'});
@@ -531,7 +537,7 @@
           line.style.strokeDasharray=String(lineLen);
           line.style.strokeDashoffset=String(lineLen);
           line.style.opacity='1';
-          await anim(line,[{strokeDashoffset:lineLen},{strokeDashoffset:0}],{duration:700,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
+          await anim(line,[{strokeDashoffset:lineLen},{strokeDashoffset:0}],{duration:500,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
           await wait(300);
           const coreSize=Math.max(1,core.getBoundingClientRect().width);
           const coverScale=Math.ceil((Math.hypot(innerWidth,innerHeight)/coreSize)*1.2);
