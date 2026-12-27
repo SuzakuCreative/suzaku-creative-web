@@ -68,8 +68,8 @@
     .intro-emblem{position:relative;display:grid;place-items:center;width:calc(var(--intro-unit) * 3.2);height:calc(var(--intro-unit) * 3.2)}
     .intro-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     .intro-line{opacity:0}
-    .intro-node{opacity:0;transform-box:fill-box;transform-origin:center;transform:translateY(-44px) scale(.35)}
-    .intro-core{grid-area:1/1;position:relative;z-index:2;width:var(--intro-unit);height:var(--intro-unit);background:#fff;border-radius:0;opacity:0;will-change:transform,border-radius,opacity}
+    .intro-node{opacity:0;transform:translateY(-36px)}
+    .intro-core{grid-area:1/1;position:relative;z-index:2;width:var(--intro-unit);height:var(--intro-unit);background:#fff;border-radius:0;opacity:0;transform:translateY(-28px);will-change:transform,border-radius,opacity}
     .intro-core-black{grid-area:1/1;position:relative;z-index:3;width:var(--intro-unit);height:var(--intro-unit);background:#000;border-radius:50%;opacity:0;transform:scale(0);pointer-events:none;will-change:transform,opacity}
     .intro-welcome{position:relative;display:none;align-items:center;justify-content:center;font-size:1em;line-height:1}
     .intro-welcome-text{display:block;color:#f1ede7;font-size:1em;font-weight:700;line-height:1;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
@@ -264,8 +264,10 @@
     (()=>{
       const isReduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const p=location.pathname.replace(/\/+$/,'')||'/';
-      const isHome=p==='/'||(p!=='/about'&&p!=='/work'&&p!=='/contact'&&p!=='/mobius-model-studio'&&!p.startsWith('/work/'));
-      if(!isReduce){document.documentElement.classList.add('intro-active');if(isHome)document.documentElement.classList.add('intro-hold-home')}
+      const h=location.hash.slice(1);
+      const isSubHash=h==='about'||h==='work'||h==='contact'||h==='mobius-model-studio'||h.startsWith('project-');
+      const isHome=!isSubHash&&(p==='/'||(p!=='/about'&&p!=='/work'&&p!=='/contact'&&p!=='/mobius-model-studio'&&!p.startsWith('/work/')));
+      if(!isReduce&&isHome){document.documentElement.classList.add('intro-active','intro-hold-home')}
       const TIERS=[
         ['webp','png','jpg','jpeg','gif','avif','svg'],
         ['WEBP','PNG','JPG','JPEG','GIF','AVIF','SVG'],
@@ -489,7 +491,7 @@
       addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))setMenu(false);if(e.key==='Tab'&&document.body.classList.contains('menu-open')){const first=toggle,last=menu.querySelector('a:last-of-type')||menu.querySelector('a');const links=menu.querySelectorAll('a');const final=links[links.length-1]||last;if(e.shiftKey&&document.activeElement===first){e.preventDefault();final.focus()}else if(!e.shiftKey&&document.activeElement===final){e.preventDefault();first.focus()}}});
       const legacyHash=location.hash.slice(1);if(pages[legacyHash])history.replaceState({page:legacyHash},'',pages[legacyHash].path);
       const initialRoute=routeFromLocation();
-      const hasSplash=document.documentElement.classList.contains('intro-active')&&!reduce.matches;
+      const hasSplash=initialRoute==='home'&&document.documentElement.classList.contains('intro-active')&&!reduce.matches;
       showPage(initialRoute,{deferEnter:hasSplash});
       function startPageEntry(){
         if(currentPage==='home'&&!reduce.matches){
@@ -508,7 +510,7 @@
         const wait=ms=>new Promise(r=>setTimeout(r,ms));
         const anim=(el,kf,opt)=>el.animate(kf,opt).finished.catch(()=>{});
         try{
-          const a1=core.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out',fill:'forwards'});
+          const a1=core.animate([{opacity:0,transform:'translateY(-28px)'},{opacity:1,transform:'translateY(0px)'}],{duration:500,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
           await a1.finished.catch(()=>{});
           const a2=core.animate([{transform:'rotate(0deg)'},{transform:'rotate(-30deg)'}],{duration:180,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'});
           await a2.finished.catch(()=>{});
@@ -519,34 +521,17 @@
           const nodes=[...splash.querySelectorAll('.intro-node')];
           const order=[0,1,2,3,4,5];
           for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-          const groups=[[order[0],order[1]],[order[2],order[3]],[order[4],order[5]]];
-          const delays=[Math.round(Math.random()*120),200+Math.round(Math.random()*150),420+Math.round(Math.random()*140)];
-          await Promise.all(groups.map(async(pair,gi)=>{
-            await wait(delays[gi]);
-            await Promise.all(pair.map(async(idx,mi)=>{
-              const node=nodes[idx];
-              if(mi===1)await wait(30+Math.round(Math.random()*35));
-              await anim(node,[
-                {opacity:0,transform:'translateY(-44px) scale(.35)',filter:'drop-shadow(0 0 0px rgba(255,255,255,0))'},
-                {opacity:1,transform:'translateY(2px) scale(1.12)',filter:'drop-shadow(0 0 8px rgba(255,255,255,.9))',offset:.76},
-                {opacity:1,transform:'translateY(0px) scale(1)',filter:'drop-shadow(0 0 3px rgba(255,255,255,.4))'}
-              ],{duration:300,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
-              await anim(node,[
-                {opacity:1,transform:'scale(1)',filter:'drop-shadow(0 0 6px rgba(255,255,255,.8))'},
-                {opacity:.15,transform:'scale(.84)',filter:'drop-shadow(0 0 0px rgba(255,255,255,0))'},
-                {opacity:1,transform:'scale(1.1)',filter:'drop-shadow(0 0 10px rgba(255,255,255,.95))'},
-                {opacity:.2,transform:'scale(.88)',filter:'drop-shadow(0 0 0px rgba(255,255,255,0))'},
-                {opacity:1,transform:'scale(1.06)',filter:'drop-shadow(0 0 8px rgba(255,255,255,.85))'},
-                {opacity:.25,transform:'scale(.92)',filter:'drop-shadow(0 0 0px rgba(255,255,255,0))'},
-                {opacity:1,transform:'scale(1)',filter:'drop-shadow(0 0 0px rgba(255,255,255,0))'}
-              ],{duration:260,easing:'ease-in-out',fill:'forwards'});
-            }));
+          await Promise.all(order.map(async(idx,seq)=>{
+            await wait(seq*170);
+            const node=nodes[idx];
+            await anim(node,[{opacity:0,transform:'translateY(-36px)'},{opacity:1,transform:'translateY(0px)'}],{duration:200,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
+            await anim(node,[{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1}],{duration:150,easing:'linear',fill:'forwards'});
           }));
           const lineLen=line.getTotalLength();
           line.style.strokeDasharray=String(lineLen);
           line.style.strokeDashoffset=String(lineLen);
           line.style.opacity='1';
-          await anim(line,[{strokeDashoffset:lineLen},{strokeDashoffset:0}],{duration:750,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
+          await anim(line,[{strokeDashoffset:lineLen},{strokeDashoffset:0}],{duration:700,easing:'cubic-bezier(.5,0,1,1)',fill:'forwards'});
           await wait(300);
           const coreSize=Math.max(1,core.getBoundingClientRect().width);
           const coverScale=Math.ceil((Math.hypot(innerWidth,innerHeight)/coreSize)*1.2);
