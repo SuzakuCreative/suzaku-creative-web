@@ -525,12 +525,12 @@
           const sum=raw.reduce((a,b)=>a+b,0);
           const delays=[0];
           let acc=0;
-          for(let i=0;i<4;i++){acc+=raw[i]/sum*850;delays.push(Math.round(acc))}
-          delays.push(850);
+          for(let i=0;i<4;i++){acc+=raw[i]/sum*500;delays.push(Math.round(acc))}
+          delays.push(500);
           await Promise.all(order.map(async(idx,seq)=>{
             await wait(delays[seq]);
             const node=nodes[idx];
-            await anim(node,[{opacity:0,transform:'translateY(-36px)'},{opacity:1,transform:'translateY(0px)'}],{duration:200,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
+            await anim(node,[{opacity:0,transform:'translateY(-36px)'},{opacity:1,transform:'translateY(0px)'}],{duration:350,easing:'cubic-bezier(0,0,.2,1)',fill:'forwards'});
             await anim(node,[{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1},{opacity:.1},{opacity:1}],{duration:150,easing:'linear',fill:'forwards'});
           }));
           const lineLen=line.getTotalLength();
